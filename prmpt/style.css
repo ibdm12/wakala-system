@@ -1,0 +1,284 @@
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --bg-color: #f5f7fa;
+    --paper-color: #ffffff;
+    --text-color: #333333;
+    --border-color: #e0e0e0;
+    --highlight-color: #0000ff;
+    /* Blue for filled text to match typical pen ink or emphasis */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    direction: rtl;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: #666;
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.form-section {
+    background: var(--paper-color);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 2rem;
+    height: auto;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+}
+
+.document-paper {
+    background: var(--paper-color);
+    width: 210mm;
+    min-height: 297mm;
+    padding: 25mm;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    font-size: 14pt;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.doc-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #000;
+    padding-bottom: 1rem;
+}
+
+.doc-header h2 {
+    font-size: 24pt;
+    margin-bottom: 1rem;
+}
+
+.doc-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12pt;
+}
+
+.doc-body {
+    text-align: justify;
+    line-height: 2;
+    margin-bottom: 3rem;
+}
+
+.highlight {
+    color: var(--highlight-color);
+    font-weight: bold;
+    text-decoration: underline;
+    padding: 0 5px;
+}
+
+.doc-footer {
+    margin-top: auto;
+}
+
+.signature-block {
+    margin-bottom: 2rem;
+}
+
+.signature-block p {
+    margin-bottom: 0.5rem;
+    display: flex;
+    /* Use flex to keep label and value on same line if possible */
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: nowrap;
+    /* Prevent wrapping of the whole line if possible */
+}
+
+.certification {
+    font-size: 11pt;
+    border-top: 1px solid #ccc;
+    padding-top: 1rem;
+    color: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section {
+        position: static;
+    }
+
+    .document-paper {
+        padding: 15mm;
+        font-size: 12pt;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        background: none;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    header,
+    .form-section {
+        display: none;
+    }
+
+    .app-layout {
+        display: block;
+    }
+
+    .preview-section {
+        display: block;
+    }
+
+    .document-paper {
+        box-shadow: none;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        padding: 25mm;
+        /* Maintain padding for print */
+    }
+}
+
+/* Overlay Mode (Values Only) */
+.overlay-mode .doc-header,
+.overlay-mode .doc-body,
+.overlay-mode .doc-footer,
+.overlay-mode .signature-block p,
+.overlay-mode .certification {
+    visibility: hidden;
+}
+
+.overlay-mode .highlight,
+.overlay-mode #previewPrincipalNameFooter,
+.overlay-mode #previewIdNumber,
+.overlay-mode #previewAddress,
+.overlay-mode #previewResidenceCard,
+.overlay-mode #previewIdDate,
+.overlay-mode #previewResidenceCardDate {
+    visibility: visible;
+}
+
+/* Ensure the parent containers are still visible so children can be seen */
+.overlay-mode .doc-body p,
+.overlay-mode .signature-block {
+    visibility: visible;
+}
+
+/* Hide the static text inside the paragraphs/blocks but keep the spans visible */
+.overlay-mode .doc-body p {
+    color: transparent;
+    /* Make text transparent instead of hidden to keep flow */
+}
+
+.overlay-mode .signature-block p {
+    color: transparent;
+    visibility: visible;
+}
+
+.overlay-mode strong {
+    visibility: hidden;
+}
+
+/* Specific fix for the body text to ensure spans are visible */
+.overlay-mode .doc-body p span {
+    visibility: visible;
+    color: var(--highlight-color);
+}
+
+.overlay-mode .signature-block p span {
+    visibility: visible;
+    color: var(--highlight-color);
+}
+
+#previewLawyerName,
+#previewPrincipalName {
+    white-space: nowrap;
+}
+
+#interactive_answer_box {
+    /* تمنع نزول النص إلى سطر جديد */
+    white-space: nowrap;
+
+    /* قد تحتاج إلى إخفاء شريط التمرير الرأسي إذا ظهر */
+    overflow-y: hidden;
+
+    /* تفعيل شريط التمرير الأفقي إذا أصبح النص أطول من عرض الحقل */
+    overflow-x: auto;
+}

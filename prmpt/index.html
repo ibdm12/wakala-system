@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الوكالة العامة</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>نظام طباعة الوكالة العامة</h1>
+            <p>املأ النموذج أدناه لإنشاء الوكالة وطباعتها</p>
+        </header>
+
+        <main class="app-layout">
+            <!-- Form Section -->
+            <section class="form-section">
+                <form id="attorneyForm">
+                    <div class="form-group">
+                        <label for="principalName">اسم الموكل (الكامل):</label>
+                        <input type="text" id="principalName" placeholder="الاسم الرباعي واللقب" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lawyerName">اسم المحامي:</label>
+                        <input type="text" id="lawyerName" placeholder="اسم المحامي" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idNumber">رقم الهوية التعريفية:</label>
+                        <input type="text" id="idNumber" placeholder="رقم البطاقة الوطنية أو هوية الأحوال" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idDate">تاريخ الهوية:</label>
+                        <input type="text" id="idDate" placeholder="مثال: 2023/1/1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">العنوان الدائم:</label>
+                        <input type="text" id="address" placeholder="مثال: بغداد - الكرادة" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="residenceCard">رقم بطاقة السكن:</label>
+                        <input type="text" id="residenceCard" placeholder="مثال: 71290000031" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="residenceCardDate">تاريخ بطاقة السكن:</label>
+                        <input type="text" id="residenceCardDate" placeholder="مثال: 2020/5/15" required>
+                    </div>
+
+                    <div class="form-actions"
+                        style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee; display: flex; gap: 1rem; flex-direction: column;">
+                        <button type="button" id="toggleOverlayBtn"
+                            style="width: 100%; padding: 1rem; background: var(--primary-color); color: white; border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 1rem;">
+                            تفعيل وضع الطباعة (القيم فقط)
+                        </button>
+                        <button type="button" id="printBtn"
+                            style="width: 100%; padding: 1rem; background: var(--accent-color); color: white; border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 1rem;">
+                            طباعة المستند
+                        </button>
+                        <button type="button" id="resetBtn"
+                            style="width: 100%; padding: 1rem; background: #95a5a6; color: white; border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 1rem;">
+                            إعادة تعيين النموذج
+                        </button>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 0.5rem; text-align: center;">
+                            استخدم وضع الطباعة عند الطباعة على النموذج الأصلي
+                        </p>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section">
+                <div class="document-paper" id="documentPreview">
+                    <div class="doc-header">
+                        <h2>وكالة عامة محامي</h2>
+                        <div class="doc-meta">
+                            <span>العدد العمومي: <span id="previewGeneralNumber">............</span></span>
+                            <span>رقم السجل: <span id="previewRecordNumber">............</span></span>
+                            <span>التاريخ: <span id="previewDocDate">..../..../202..</span></span>
+                        </div>
+                    </div>
+
+                    <div class="doc-body">
+                        <p>
+                            أني الموقع أدناه (<span id="previewPrincipalName"
+                                class="highlight">........................</span>)
+                            وكلت المحامي (<span id="previewLawyerName"
+                                class="highlight">........................</span>)
+                            وكالة عامة مفوضة لرأيه وخولته بموجبها القيام بجميع التصرفات القولية والفعلية
+                            والخصومة في كل
+                            حق هو لي أو علي في جميع المحاكم العامة والخاصة واللجان والهيئات يضمن ذلك حقه في رفع
+                            الدعاوى
+                            كافة وابطالها والتنازل عن الحقوق المتعلقة بها وله طلب وضع الحجز الاحتياطي ورفعه
+                            والاقرار
+                            والصلح والتحكيم وانتخاب الخبراء وردهم وتوجيه اليمين وردها وقبولها ورد القضاة والتشكي
+                            منهم
+                            ومراجعة جميع طرق الطعن القانونية وطلب تنفيذ الاعلامات لدى مديريات التنفيذ وطلب حبس
+                            المدين و
+                            وضع الحجز التنفيذي ورفعه والاعتراض على القرارات التنفيذية وتمييزها ومراجعة كافة
+                            الدوائر
+                            الرسمية والمؤسسات وغيرها وتسيير الانذارات بواسطة الكاتب العدل والرد عليها وحق توكيل
+                            الغير
+                            ببعض أو جميع ما وكلته به.
+                        </p>
+                    </div>
+
+                    <div class="doc-footer">
+                        <div class="signature-block">
+                            <p><strong>توقيع الموكل:</strong> ........................</p>
+                            <p><strong>الاسم الثلاثي:</strong> <span
+                                    id="previewPrincipalNameFooter">........................</span>
+                            </p>
+                            <p><strong>رقم الهوية التعريفية:</strong> <span
+                                    id="previewIdNumber">........................</span>
+                                <strong>في:</strong>
+                                <span id="previewIdDate" class="highlight">................</span>
+                            </p>
+                            <p><strong>العنوان الدائم:</strong> <span
+                                    id="previewAddress">........................</span>
+                            </p>
+                            <p><strong>رقم بطاقة السكن:</strong> <span
+                                    id="previewResidenceCard">........................</span>
+                                <strong>في:</strong> <span id="previewResidenceCardDate"
+                                    class="highlight">................</span>
+                            </p>
+                        </div>
+
+                        <div class="certification">
+                            <p>أصادق بأن ........................ المذيل في هذه الوكالة هو
+                                ........................
+                                الموكل المعرف لدي بالهويات أعلاه وقد تلوت عليه مندرجاتها فاعترف بمنطوقها حرفيا
+                                ووقعها
+                                أمامي بتاريخ ..../..../202..</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
